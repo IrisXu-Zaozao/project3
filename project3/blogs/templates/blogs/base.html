@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}个人博客{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'blogs/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'blogs:home' %}">个人博客</a>
+    <nav>
+      {% if user.is_authenticated %}
+        <a href="{% url 'blogs:new_post' %}">新建文章</a>
+        <span class="who">你好，{{ user.username }}</span>
+        <form action="{% url 'logout' %}" method="post" class="logout-form">
+          {% csrf_token %}
+          <button type="submit">退出登录</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">登录</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p>{{ post.text }}</p>
+{% endblock %}
+{% if post.owner == user %}
+  <a href="{% url 'edit_post' post.id %}">编辑文章</a>
+{% endif %}
